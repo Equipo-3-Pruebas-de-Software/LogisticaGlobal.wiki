@@ -31,11 +31,12 @@
 
 # Frontend
 ## Vista Jefe de turno
-*Funcionalidades vista
-
+- Creación de Nuevo Incidente
 
 ## Vista Supervisor
-*Funcionalidades vista
+- Clasificación de Nuevo Incidente
+- Filtros de Incidentes
+- Trazabilidad de Incidentes tipo Starken
 
 ## Vista Técnico
-*Funcionalidades vista
+- Robots asignados (sin unión al backend)
