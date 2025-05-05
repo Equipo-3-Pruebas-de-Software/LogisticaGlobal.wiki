@@ -1,1 +1,11 @@
-**FALTA**
+| ID | Nombre del Caso de Prueba | Descripción del caso de Prueba | Entradas | Resultado esperado | Procedimientos | Resultado |
+|----------|----------|----------|----------|----------|----------|----------|
+| 1  | Crear nuevo incidente   | Verificar que un jefe de turno puede crear un nuevo incidente ingresando lugar, descripción y seleccionando robots.   | Usuario logueado como Jefe de Turno.   | El incidente se crea correctamente y se muestra un mensaje de éxito.   | <ol> <li>Navegar a la página de creación de incidentes.</li> <li>Ingresar texto en el campo 'lugar' (ej: 'Pasillo Sur')</li> <li>Ingresar texto en el campo 'descripción' (ej: 'Descripción del incidente...')</li> <li>Hacer clic en el dropdown de 'robots'.</li> <li>Seleccionar al menos un robot (ej: 'Robot 1', 'Robot 2').</li> <li> Hacer clic en el botón de 'Crear Incidente' o similar. </li> <li>Verificar que aparece un mensaje de éxito indicando que el incidente fue creado.</li> </ol>  | Éxito |
+| 2   | Clasificar el incidente  | Verificar que un supervisor puede clasificar un incidente asignándole prioridad, gravedad y técnicos. | Usuario logueado como Supervisor, incidente existente sin clasificar. | El incidente se clasifica correctamente con la prioridad, gravedad y técnicos asignados. | <ol> <li>Navegar a la página de incidentes.</li> <li>Hacer clic en el botón de detalles del primer incidente sin clasificar.</li> <li>Ingresar un valor en el campo de prioridad (ej: '1').</li> <li>Hacer clic en el dropdown de gravedad.</li> <li>Seleccionar la opción 'Alta'.</li> <li> Para cada robot asociado al incidente: <ol type="a"> <li>Hacer clic en el dropdown del robot.</li> <li>Seleccionar un técnico.</li> </ol> </li> <li>Hacer clic en el botón de guardar o clasificar.</li> </ol> | Éxito |
+| 3    | Cell 2   | Cell 3   | Row 1    | Cell 2   | Cell 3   | Éxito |
+| 4   | Cell 2   | Cell 3   | Row 1    | Cell 2   | Cell 3   | Éxito |
+| 5    | Cell 2   | Cell 3   | Row 1    | Cell 2   | Cell 3   | Éxito |
+| 6    | Cell 2   | Cell 3   | Row 1    | Cell 2   | Cell 3   | Éxito |
+| 7    | Cell 2   | Cell 3   | Row 1    | Cell 2   | Cell 3   | Éxito |
+| 8   | Cell 2   | Cell 3   | Row 1    | Cell 2   | Cell 3   | Éxito |
+| 9    | Cell 2   | Cell 3   | Row 1    | Cell 2   | Cell 3   | Éxito |
