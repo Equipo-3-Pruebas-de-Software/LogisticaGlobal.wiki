@@ -1,20 +1,33 @@
 # Backend
 ## Endpoints
 ### GET incidentes:
-[descripcion]
+[descripción]
+[body(JSON)]
+[respuestas]
 
 ### GET incidentes/id_incidente:
-[descripcion]
-[parametros]
+[descripción]
+[parámetros]
+
 ### POST incidentes:
-[descripcion]
+[descripción]
+[body(JSON)]
+[respuestas]
 
 ### PATCH incidentes:
-[descripcion]
+[descripción]
+[body(JSON)]
+[respuestas]
 
 ### PATCH incidentes-robots-tecnicos/asignar-tecnico:
-[descripcion]
+[descripción]
+[body(JSON)]
+[respuestas]
+
 ### GET tecnicos:
+[descripción]
+[body(JSON)]
+[respuestas]
 
 # Frontend
 ## Vista Jefe de turno
