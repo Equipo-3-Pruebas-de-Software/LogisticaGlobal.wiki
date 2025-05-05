@@ -4,4 +4,5 @@ Bienvenido a la documentación del sistema de gestión de incidentes de Logistic
 - [📄Descripción general](./📄-Descripción-General)
 - [💻Tecnologías](./💻Tecnologías)
 - [🛠Trabajo realizado](./🛠%EF%B8%8FTrabajo-realizado)
--
+- [📐📊Pruebas](./📐📊Pruebas)
+- 
