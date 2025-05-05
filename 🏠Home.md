@@ -1,0 +1,7 @@
+Bienvenido a la documentación del sistema de gestión de incidentes de LogisticaGlobal.
+
+📌 Índice:
+- [📄Descripción general](./📄-Descripción-General)
+- [💻Tecnologías](./💻Tecnologías)
+-
+-
