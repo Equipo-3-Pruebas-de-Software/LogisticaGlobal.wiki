@@ -3,5 +3,5 @@ Bienvenido a la documentación del sistema de gestión de incidentes de Logistic
 📌 Índice:
 - [📄Descripción general](./📄-Descripción-General)
 - [💻Tecnologías](./💻Tecnologías)
--[🛠%EF%B8%8FTrabajo-realizado](./🛠%EF%B8%8FTrabajo-realizado)
+- [🛠Trabajo-realizado](./🛠%EF%B8%8FTrabajo-realizado)
 -
