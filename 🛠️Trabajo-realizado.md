@@ -45,9 +45,30 @@ errores:
 `{ error: "Error obteniendo detalles" }`
 
 ### POST incidentes:
-[descripción]
-[body(JSON)]
-[respuestas]
+
+Crea un incidente con y las filas de la tabla incidente_robot_detalles correspondientes
+
+**request:**
+
+body: `{ "lugar": lugar, "descripcion": descripcion, "robots": [id, ... , id] }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ "incidente": { fila de la tabla incidente }, "detalles": [ { filas de }, { la tabla },{ incidente_robot_detalles } ] }`
+
+errores:
+
+`{ error: "Falta id_incidente" }`
+
+`{ error: "Error obteniendo incidente" }`
+
+`{ error: "Incidente no encontrado" }`
+
+`{ error: "Error obteniendo detalles" }`
 
 ### PATCH incidentes:
 [descripción]
