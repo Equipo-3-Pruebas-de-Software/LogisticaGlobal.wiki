@@ -6,6 +6,8 @@
 - Cada técnico puede trabajar en un robot a la vez.
 - La fecha del incidente será la fecha y hora correspondiente al momento en que el jefe de turno crea el reporte.
 - Los reportes resumidos solo se generarán para incidentes cerrados.
+- Los ruts son únicos e irrepetibles entre usuarios, por lo que solo puede haber un rut asociado a una cuenta.
+- Todos los supervisores pueden ver todos los incidentes generados.
 
 ## ⚠️Dependencias
 - node.js(v22.14.0)
