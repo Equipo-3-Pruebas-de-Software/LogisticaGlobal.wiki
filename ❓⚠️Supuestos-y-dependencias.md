@@ -6,6 +6,12 @@
 - Cada técnico puede trabajar en un robot a la vez.
 
 ## ⚠️Dependencias
--
--
--
+- node.js(v22.14.0)
+- dotenv(v16.5.0)
+- express(v5.1.0)
+- mysql2(v3.14.1)
+- chart.js(v4.4.9)
+- primereact(v10.9.5)
+- react(v19.0.0)
+- react-dom(19.0.0)
+- react-router-dom(v7.5.3)
