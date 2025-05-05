@@ -5,7 +5,7 @@ Retorna toda la tabla "incidentes", se utiliza para la búsqueda de incidentes c
 
 **request:**
 
-body: `{}`
+body: `{ }`
 
 params: `/`
 
@@ -24,7 +24,7 @@ Retorna la información de 1 incidente y sus detalles(tabla incidentes_robots_te
 
 **request:**
 
-body: `{}`
+body: `{ }`
 
 params: `/id_incidente` (corresponde a la id del incidente a retornar)
 
@@ -58,32 +58,91 @@ params: `/`
 
 exito:
 
-`{ "incidente": { fila de la tabla incidente }, "detalles": [ { filas de }, { la tabla },{ incidente_robot_detalles } ] }`
+`{ "success": true, "incidenteId": id_incidente }`
 
 errores:
 
-`{ error: "Falta id_incidente" }`
+`{ error: "Datos incompletos" }`
 
-`{ error: "Error obteniendo incidente" }`
+`{ error: "Error iniciando transacción" }`
+
+`{ error: "Error creando incidente" }`
+
+`{ error: "Error agregando robot al incidente" }`
+
+`{ error: "Error actualizando estado del robot" }`
+
+`{ error: "Error al confirmar transacción" }`
+
+### PATCH incidentes:
+
+Crea actualiza los parámetros de supervisor asignado, prioridad y gravedad de un incidente en especifico
+
+**request:**
+
+body: `{ "id_incidente": id, "supervisor_asignado": rut_supervisor, "prioridad": prioridad, "gravedad": gravedad }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ "success": true, "message": "Incidente actualizado correctamente" }`
+
+errores:
+
+`{ error: "Datos incompletos para asignación" }`
+
+`{ error: "Error actualizando incidente" }`
 
 `{ error: "Incidente no encontrado" }`
 
-`{ error: "Error obteniendo detalles" }`
-
-### PATCH incidentes:
-[descripción]
-[body(JSON)]
-[respuestas]
-
 ### PATCH incidentes-robots-tecnicos/asignar-tecnico:
-[descripción]
-[body(JSON)]
-[respuestas]
+
+Asigna un técnico a un robot en un incidente
+
+**request:**
+
+body: `{ "id_incidente": id, "id_robot": id, "rut_tecnico": rut }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ "success": true, "message": "Técnico asignado correctamente" }`
+
+errores:
+
+`{ error: "Faltan datos requeridos" }`
+
+`{ error: "Error asignando técnico al robot" }`
+
+`{ error: "Incidente/robot no encontrado" }`
+
+`{ error: "Error actualizando disponibilidad del técnico" }`
 
 ### GET tecnicos:
-[descripción]
-[body(JSON)]
-[respuestas]
+
+Retorna todos los técnicos disponibles(disponibilidad=1)
+
+**request:**
+
+body: `{ }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ "tecnicos": [ { tecnico }, ... , { tecnico } ] }`
+
+errores:
+
+`{ error: "Database error" }`
 
 # Frontend
 ## Vista Jefe de turno
