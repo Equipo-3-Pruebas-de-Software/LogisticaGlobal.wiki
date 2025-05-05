@@ -4,6 +4,8 @@
 - Los robots deben ser ingresados al sistema desde el panel del administrador.
 - Cada robot en un incidente debe tener solo un técnico.
 - Cada técnico puede trabajar en un robot a la vez.
+- La fecha del incidente será la fecha y hora correspondiente al momento en que el jefe de turno crea el reporte.
+- Los reportes resumidos solo se generarán para incidentes cerrados.
 
 ## ⚠️Dependencias
 - node.js(v22.14.0)
