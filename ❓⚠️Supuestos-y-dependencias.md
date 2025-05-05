@@ -1,8 +1,8 @@
-##❓Supuestos
+❓Supuestos
 -
 -
 -
-##⚠️Dependencias
+⚠️Dependencias
 -
 -
 -
