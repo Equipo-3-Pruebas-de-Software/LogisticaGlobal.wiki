@@ -145,13 +145,27 @@ errores:
 `{ error: "Database error" }`
 
 # Frontend
-## Vista Jefe de turno
+## Entrega 1
+### Vista Jefe de turno
 - Creación de Nuevo Incidente
 
-## Vista Supervisor
+### Vista Supervisor [Terminada]
 - Clasificación de Nuevo Incidente
 - Filtros de Incidentes
 - Trazabilidad de Incidentes tipo Starken
+- Resolución de Incidentes
 
-## Vista Técnico
+### Vista Técnico
 - Robots asignados (sin unión al backend)
+
+## Entrega 2
+* Mejora del _responsive_ en toda la aplicación.
+### Vista Administrador
+- Gestión de Usuarios (supervisor, jefe de turno y técnico). [Creación, visualización, actualización y eliminación]
+- Gestión de Robots [Creación, visualización, actualización y eliminación]
+- Dashboard de Administrador [Reportes]
+
+### Vista Supervisor 
+
+### Vista Técnico
+- Robots asignados [Se unió con el backend. Además, ahora muestra los robots asignados actualmente y los que ya fueron trabajados en el pasado]
