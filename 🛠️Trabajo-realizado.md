@@ -165,7 +165,7 @@ errores:
 - Gestión de Robots [Creación, visualización, actualización y eliminación]
 - Dashboard de Administrador [Reportes]
 
-### Vista Supervisor 
+### Vista Supervisor [Terminada E1]
 
 ### Vista Técnico
 - Robots asignados [Se unió con el backend. Además, ahora muestra los robots asignados actualmente y los que ya fueron trabajados en el pasado]
