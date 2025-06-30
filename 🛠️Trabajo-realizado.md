@@ -87,11 +87,11 @@ errores:
 
 `{ error: "Error al actualizado jefe de turno" }`
 
-`{ error: "Jefe de turno no encontrado" }
+`{ error: "Jefe de turno no encontrado" }`
 
 `{ error: "Error al actualizado técnico" }`
 
-`{ error: "Técnico no encontrado" }
+`{ error: "Técnico no encontrado" }`
 
 `{ error: "Rol no válido" }`
 
@@ -125,11 +125,11 @@ errores:
 
 `{ error: "Error al borrar jefe de turno" }`
 
-`{ error: "Jefe de turno no encontrado" }
+`{ error: "Jefe de turno no encontrado" }`
 
 `{ error: "Error al borrar técnico" }`
 
-`{ error: "Técnico no encontrado" }
+`{ error: "Técnico no encontrado" }`
 
 `{ error: "Rol no válido" }`
 
@@ -147,8 +147,9 @@ params: `/`
 
 exito:
 
-`{ { rut: rut, nombre: nombre, firma: firma, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] }, ...,
-   { rut: rut, nombre: nombre, firma: firma, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] } }`
+`{ { rut: rut, nombre: nombre, firma: firma, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] }, ...,`
+
+ ` { rut: rut, nombre: nombre, firma: firma, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] } }`
 
 errores:
 
@@ -172,8 +173,9 @@ params: `/`
 
 exito:
 
-`{ { rut: rut, nombre: nombre, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] }, ...,
-   { rut: rut, nombre: nombre, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] } }`
+`{ { rut: rut, nombre: nombre, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] }, ...,`
+
+  `{ rut: rut, nombre: nombre, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] } }`
 
 errores:
 
@@ -216,11 +218,15 @@ params: `/`
 
 exito:
 
-`{ tecnicos: [ { disponibilidad: disponibilidad, total: total }, { disponibilidad: disponibilidad, total: total } ],
-  robots: [ { estado: estado, total: total }, ..., { estado: estado, total: total } ],
-  incidentes: [ { estado: estado, total: total }, ..., { estado: estado, total: total } ],
-  prioridades:[ { prioridad: prioridad, total: total }, ..., { prioridad: prioridad, total: total } ], 
-  gravedades: [ { gravedad: gravedad, total: total }, ..., { gravedad: gravedad, total: total } ] }`
+`{ tecnicos: [ { disponibilidad: disponibilidad, total: total }, { disponibilidad: disponibilidad, total: total } ],`
+
+  `robots: [ { estado: estado, total: total }, ..., { estado: estado, total: total } ],`
+
+  `incidentes: [ { estado: estado, total: total }, ..., { estado: estado, total: total } ],`
+
+  `prioridades:[ { prioridad: prioridad, total: total }, ..., { prioridad: prioridad, total: total } ], `
+
+  `gravedades: [ { gravedad: gravedad, total: total }, ..., { gravedad: gravedad, total: total } ] }`
 
 errores:
 
