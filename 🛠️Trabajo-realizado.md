@@ -1,5 +1,188 @@
 # Backend
 ## Endpoints
+
+### POST api/auth/login:
+
+Verifica las credenciales del usuario para el login
+
+**request:**
+
+body: `{ rut: rut, clave: contraseña }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ success: true, ruta: "/${user.rol}", usuario: user}`
+
+errores:
+
+`{ error: "Faltan datos requeridos" }`
+
+`{ error: "Error en el servidor" }`
+
+`{ error: "Credenciales inválidas" }`
+
+### POST api/auth/funcionarios:
+
+Agrega un usuario y sus credenciales a la base de datos
+
+**request:**
+
+body: `{ nombre: nombre, rut: rut, rol: rol, password: contraseña, firma: firma (solo si es supervisor) }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ message: 'Supervisor creado correctamente' }`
+
+`{ message: 'Jefe de turno creado correctamente' }`
+
+`{ message: 'Técnico creado correctamente' }`
+
+errores:
+
+`{ error: "Faltan campos obligatorios" }`
+
+`{ error: "Error al crear supervisor" }`
+
+`{ error: "Error al crear jefe de turno" }`
+
+`{ error: "Error al crear técnico" }`
+
+`{ error: "Rol no válido" }`
+
+### POST api/auth/funcionarios-update:
+
+Actualiza los datos de un funcionario (contraseña y/o firma en caso de ser supervisor)
+
+**request:**
+
+body: `{ rut: rut, rol: rol, password: contraseña, firma: firma (solo si es supervisor) }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ message: 'Supervisor actualizado correctamente' }`
+
+`{ message: 'Jefe de turno actualizado correctamente' }`
+
+`{ message: 'Técnico actualizado correctamente' }`
+
+errores:
+
+`{ error: "Faltan campos obligatorios" }`
+
+`{ error: "Error al actualizado supervisor" }`
+
+`{ error: "Supervisor no encontrado" }`
+
+`{ error: "Error al actualizado jefe de turno" }`
+
+`{ error: "Jefe de turno no encontrado" }
+
+`{ error: "Error al actualizado técnico" }`
+
+`{ error: "Técnico no encontrado" }
+
+`{ error: "Rol no válido" }`
+
+### POST api/auth/funcionarios-delete:
+
+Borra a un funcionario de la base de datos (en realidad no se borra, solo se cambia un parametro "activo")
+
+**request:**
+
+body: `{ rut: rut, rol: rol }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ message: 'Supervisor borrado correctamente' }`
+
+`{ message: 'Jefe de turno borrado correctamente' }`
+
+`{ message: 'Técnico borrado correctamente' }`
+
+errores:
+
+`{ error: "Faltan campos obligatorios" }`
+
+`{ error: "Error al borrar supervisor" }`
+
+`{ error: "Supervisor no encontrado" }`
+
+`{ error: "Error al borrar jefe de turno" }`
+
+`{ error: "Jefe de turno no encontrado" }
+
+`{ error: "Error al borrar técnico" }`
+
+`{ error: "Técnico no encontrado" }
+
+`{ error: "Rol no válido" }`
+
+### GET api/auth/supervisores:
+
+Retorna todos los supervisores junto con los incidentes que estan a su cargo
+
+**request:**
+
+body: `{ }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ { rut: rut, nombre: nombre, firma: firma, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] }, ...,
+   { rut: rut, nombre: nombre, firma: firma, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] } }`
+
+errores:
+
+`{ error: "Error obteniendo supervisores" }`
+
+`{ error: "No se ha encontrado ningun supervisor" }`
+
+`{ error: "Error al obtener incidentes de un supervisor" }`
+
+### GET api/auth/jefes-turno:
+
+Retorna todos los jefes de turno junto con los incidentes que reportaron
+
+**request:**
+
+body: `{ }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ { rut: rut, nombre: nombre, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] }, ...,
+   { rut: rut, nombre: nombre, clave: clave, activo: 1, incidentes: [ { incidente }, ..., { incidente } ] } }`
+
+errores:
+
+`{ error: "Error obteniendo jefes de turno" }`
+
+`{ error: "No se ha encontrado ningun jefe de turno" }`
+
+`{ error: "Error al obtener incidentes de un jefe de turno" }`
+
 ### GET incidentes:
 Retorna toda la tabla "incidentes", se utiliza para la búsqueda de incidentes con/sin filtros.
 
