@@ -13,11 +13,35 @@ params: `/`
 
 exito: 
 
-`{ "incidentes":[ { lista de }, { todos los }, { incidentes } ] }`
+`{ incidentes:[ { lista de }, { todos los }, { incidentes } ] }`
 
 error:
 
 `{ message: "Error al obtener incidentes" }`
+
+### GET incidentes/dashboard:
+
+DESCRIPCION
+
+**request:**
+
+body: `{ }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ tecnicos: [ { disponibilidad: disponibilidad, total: total }, { disponibilidad: disponibilidad, total: total } ],
+  robots: [ { estado: estado, total: total }, ..., { estado: estado, total: total } ],
+  incidentes: [ { estado: estado, total: total }, ..., { estado: estado, total: total } ],
+  prioridades:[ { prioridad: prioridad, total: total }, ..., { prioridad: prioridad, total: total } ], 
+  gravedades: [ { gravedad: gravedad, total: total }, ..., { gravedad: gravedad, total: total } ] }`
+
+errores:
+
+`{ error: "Error al obtener los datos del dashboard" }`
 
 ### GET incidentes/id_incidente:
 Retorna la información de 1 incidente y sus detalles(tabla incidentes_robots_tecnicos).
@@ -32,7 +56,7 @@ params: `/id_incidente` (corresponde a la id del incidente a retornar)
 
 exito:
 
-`{ "incidente": { fila de la tabla incidente }, "detalles": [ { filas de }, { la tabla },{ incidente_robot_detalles } ] }`
+`{ incidente: { fila de la tabla incidente }, detalles: [ { filas de }, { la tabla },{ incidente_robot_detalles } ] }`
 
 errores:
 
@@ -50,7 +74,7 @@ Crea un incidente con y las filas de la tabla incidente_robot_detalles correspon
 
 **request:**
 
-body: `{ "lugar": lugar, "descripcion": descripcion, "robots": [id, ... , id] }`
+body: `{ lugar: lugar, descripcion: descripcion, robots: [id, ... , id] }`
 
 params: `/`
 
@@ -58,7 +82,7 @@ params: `/`
 
 exito:
 
-`{ "success": true, "incidenteId": id_incidente }`
+`{ success: true, incidenteId: id_incidente }`
 
 errores:
 
@@ -80,7 +104,7 @@ Crea actualiza los parámetros de supervisor asignado, prioridad y gravedad de u
 
 **request:**
 
-body: `{ "id_incidente": id, "supervisor_asignado": rut_supervisor, "prioridad": prioridad, "gravedad": gravedad }`
+body: `{ id_incidente: id, supervisor_asignado: rut_supervisor, prioridad: prioridad, gravedad: gravedad }`
 
 params: `/`
 
@@ -88,7 +112,7 @@ params: `/`
 
 exito:
 
-`{ "success": true, "message": "Incidente actualizado correctamente" }`
+`{ success: true, message: "Incidente actualizado correctamente" }`
 
 errores:
 
@@ -98,13 +122,13 @@ errores:
 
 `{ error: "Incidente no encontrado" }`
 
-### PATCH incidentes-robots-tecnicos/asignar-tecnico:
+### PATCH incidentes/resolver:
 
-Asigna un técnico a un robot en un incidente
+Resuelve el incidente y actualiza los tecnicos y robots involucrados
 
 **request:**
 
-body: `{ "id_incidente": id, "id_robot": id, "rut_tecnico": rut }`
+body: `{ rut_supervisor: rut del supervisor, firma: firma, id_incidente: id del incidente }`
 
 params: `/`
 
@@ -112,7 +136,43 @@ params: `/`
 
 exito:
 
-`{ "success": true, "message": "Técnico asignado correctamente" }`
+`{ success: true, id_incidente: id del incidente }`
+
+errores:
+
+`{ error: "Error obteniendo la firma" }`
+
+`{ error: "Firma no coincide con la almacenada en base de datos" }`
+
+`{ error: "Error iniciando transacción" }`
+
+`{ error: "Error actualizando incidente" }`
+
+`{ error: "Incidente no encontrado" }`
+
+`{ error: "Error obteniendo detalles" }`
+
+`{ error: "Error actualizando disponibilidad del técnico" }`
+
+`{ error: "Error actualizando estado del robot" }`
+
+`{ error: "Error al confirmar transacción" }`
+
+### PATCH incidentes-robots-tecnicos/asignar-tecnico:
+
+Asigna un técnico a un robot en un incidente
+
+**request:**
+
+body: `{ id_incidente: id, id_robot: id, rut_tecnico: rut }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ success: true, message: "Técnico asignado correctamente" }`
 
 errores:
 
@@ -124,13 +184,89 @@ errores:
 
 `{ error: "Error actualizando disponibilidad del técnico" }`
 
+### PATCH incidentes-robots-tecnicos/subir-ficha:
+
+Sube una ficha(descripción del trabajo realizado en un robot) a la base de datos y, en caso de que no falten más fichas para el incidente, habilita que el supervisor pueda firmar el incidente
+
+**request:**
+
+body: `{ id_incidente: id del incidente, id_robot: id del robot, descripcion: ficha }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ success: true, message: "Ficha subida, no todos los robots tienen ficha" }`
+
+`{ success: true, message: "Ficha y fecha_espera_aprovacion registrada" }`
+
+errores:
+
+`{ error: "Faltan datos requeridos" }`
+
+`{ error: "Error al subir la ficha" }`
+
+`{ error: "Incidente/tecnico no encontrado" }`
+
+`{ error: "Error verificando descripciones" }`
+
+`{ error: "Descripción actualizada, pero error al actualizar fecha_espera_aprovacion" }`
+
+### GET incidentes-robots-tecnicos/robots-asignados/rut_tecnico:
+
+Retorna los robots asignados a un técnico
+
+**request:**
+
+body: `{ }`
+
+params: `/rut_tecnico`
+
+**response:**
+
+exito:
+
+`{ [ { robot }, ... , { robot } ] }`
+
+errores:
+
+`{ error: "El rut del técnico es requerido" }`
+
+`{ error: "Error obteniendo robots asignados" }`
+
+### GET incidentes-robots-tecnicos/obtener-ficha:
+
+Retorna una instancia incidente/robot/tecnico en particular (con el objetivo de extraer la ficha)
+
+**request:**
+
+body: `{ id_incidente: id del incidente, id_robot: id del robot, rut_tecnico: rut del técnico }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ {id_robot: id robot, id_incidente: id incidente, rut_tecnico: rut del técnico, fecha_asignacion: fecha, descripcion: ficha } }`
+
+errores:
+
+`{ error: "Faltan datos requeridos" }`
+
+`{ error: "Error al obtener la ficha" }`
+
+`{ error: "Ficha no encontrada" }`
+
 ### POST robots:
 
 Se agrega un nuevo robot a la base de datos
 
 **request:**
 
-body: `{ "lugar_trabajo": lugar de trabajo }`
+body: `{ lugar_trabajo: lugar de trabajo }`
 
 params: `/`
 
@@ -172,7 +308,7 @@ Cambia el lugar de trabajo del robot
 
 **request:**
 
-body: `{ "id": id, "lugar": lugar de trabajo }`
+body: `{ id: id, lugar: lugar de trabajo }`
 
 params: `/`
 
@@ -196,7 +332,7 @@ Borra el robot de la base de datos (en realidad no se borra, solo se cambia un p
 
 **request:**
 
-body: `{ "id":id }`
+body: `{ id:id }`
 
 params: `/`
 
@@ -228,7 +364,7 @@ params: `/`
 
 exito:
 
-`{ "tecnicos": [ { tecnico }, ... , { tecnico } ] }`
+`{ tecnicos: [ { tecnico }, ... , { tecnico } ] }`
 
 errores:
 
@@ -248,7 +384,7 @@ params: `/`
 
 exito:
 
-`{ "tecnicos": [ { tecnico }, ... , { tecnico } ] }`
+`{ tecnicos: [ { tecnico }, ... , { tecnico } ] }`
 
 errores:
 
