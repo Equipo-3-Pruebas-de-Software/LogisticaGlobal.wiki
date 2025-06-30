@@ -1,7 +1,7 @@
 # Backend
 ## Endpoints
 ### GET incidentes:
-Retorna toda la tabla "incidentes", se utiliza para la búsqueda de incidentes con/sin filtros
+Retorna toda la tabla "incidentes", se utiliza para la búsqueda de incidentes con/sin filtros.
 
 **request:**
 
@@ -20,7 +20,7 @@ error:
 `{ message: "Error al obtener incidentes" }`
 
 ### GET incidentes/id_incidente:
-Retorna la información de 1 incidente y sus detalles(tabla incidentes_robots_tecnicos)
+Retorna la información de 1 incidente y sus detalles(tabla incidentes_robots_tecnicos).
 
 **request:**
 
@@ -46,7 +46,7 @@ errores:
 
 ### POST incidentes:
 
-Crea un incidente con y las filas de la tabla incidente_robot_detalles correspondientes
+Crea un incidente con y las filas de la tabla incidente_robot_detalles correspondientes.
 
 **request:**
 
@@ -76,7 +76,7 @@ errores:
 
 ### PATCH incidentes:
 
-Crea actualiza los parámetros de supervisor asignado, prioridad y gravedad de un incidente en especifico
+Crea actualiza los parámetros de supervisor asignado, prioridad y gravedad de un incidente en especifico.
 
 **request:**
 
@@ -124,9 +124,9 @@ errores:
 
 `{ error: "Error actualizando disponibilidad del técnico" }`
 
-### GET tecnicos:
+### GET tecnicos/:
 
-Retorna todos los técnicos disponibles(disponibilidad=1)
+Retorna todos los técnicos disponibles(disponibilidad=1).
 
 **request:**
 
@@ -143,6 +143,47 @@ exito:
 errores:
 
 `{ error: "Database error" }`
+
+### GET tecnicos/all:
+
+Retorna todos los técnicos.
+
+**request:**
+
+body: `{ }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ "tecnicos": [ { tecnico }, ... , { tecnico } ] }`
+
+errores:
+
+`{ error: "Error al obtener técnicos" }`
+
+### GET tecnicos/robots-asignados/rut:
+
+Retorna los robots asignados a un técnico.
+
+**request:**
+
+body: `{ }`
+
+params: `/rut`
+
+**response:**
+
+exito:
+
+`{ [ { robot }, ... , { robot } ] }`
+
+errores:
+
+`{ error: "Error de base de datos" }`
+
 
 # Frontend
 ## Entrega 1
