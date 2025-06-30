@@ -124,6 +124,96 @@ errores:
 
 `{ error: "Error actualizando disponibilidad del técnico" }`
 
+### POST robots:
+
+Se agrega un nuevo robot a la base de datos
+
+**request:**
+
+body: `{ "lugar_trabajo": lugar de trabajo }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ message: "Robot registrado exitosamente", robot_id: id del robot(generada automaticamente) }`
+
+errores:
+
+`{ error: "El campo lugar_trabajo es obligatorio" }`
+
+`{ error: "Error al registrar el robot" }`
+
+### GET robots:
+
+Retorna todos los robots
+
+**request:**
+
+body: `{ }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ [ { robot }, ... , { robot } ] }`
+
+errores:
+
+`{ error: "Error al obtener los robots" }`
+
+### PATCH robots/actualizar-robot:
+
+Cambia el lugar de trabajo del robot
+
+**request:**
+
+body: `{ "id": id, "lugar": lugar de trabajo }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ message: "Lugar de trabajo actualizado correctamente" }`
+
+errores:
+
+`{ error: "Faltan campos obligatorios" }`
+
+`{ error: "Error al actualizar lugar de trabajo" }`
+
+`{ error: "Robot no encontrado" }`
+
+### PATCH robots/eliminar-robot:
+
+Borra el robot de la base de datos (en realidad no se borra, solo se cambia un parametro "activo")
+
+**request:**
+
+body: `{ "id":id }`
+
+params: `/`
+
+**response:**
+
+exito:
+
+`{ message: "Robot eliminado correctamente" }`
+
+errores:
+
+`{ error: "Faltan campos obligatorios" }`
+
+`{ error: "Error al borrar el robot" }`
+
+`{ error: "Robot no encontrado" }`
+
 ### GET tecnicos/:
 
 Retorna todos los técnicos disponibles(disponibilidad=1).
