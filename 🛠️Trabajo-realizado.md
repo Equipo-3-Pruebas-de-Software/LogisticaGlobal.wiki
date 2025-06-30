@@ -165,7 +165,21 @@ errores:
 - Gestión de Robots [Creación, visualización, actualización y eliminación]
 - Dashboard de Administrador [Reportes]
 
-### Vista Supervisor [Terminada E1]
+### Vista Supervisor [Sin avances]
 
 ### Vista Técnico
 - Robots asignados [Se unió con el backend. Además, ahora muestra los robots asignados actualmente y los que ya fueron trabajados en el pasado]
+
+### CI/CD
+Implementación de un pipeline de integración continua utilizando Jenkins. Para esto, se construyeron imágenes de la aplicación con Docker, que fueron almacenadas en Docker Hub. Cada vez que Jenkins ejecuta el pipeline, estas imágenes se actualizan automáticamente y se despliegan en AWS, asegurando así un flujo de publicación continuo y controlado. Además, se intró Jenkins con Slack.
+
+## Entrega 3
+* Mejoras _bugs_ visuales en la aplicación.
+* Refactor de Código
+### Vista Administrador
+- Mejora Dashboard de Administrador [Reportes]
+
+### Vista Supervisor
+- Mejora Dashboard de Supervisor [Reportes]
+
+### Vista Técnico [Terminada E2]
